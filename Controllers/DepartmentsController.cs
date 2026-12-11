@@ -22,7 +22,7 @@ namespace StudentMvcLab.Controllers
         // GET: Departments
         public async Task<IActionResult> Index()
         {
-            return View(await _context.Departments.ToListAsync());
+            return View(await _context.Departments.Include(d => d.Courses).ToListAsync());
         }
 
         // GET: Departments/Details/5
